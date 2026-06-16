@@ -1,0 +1,652 @@
+# Product.md
+
+# Project Name
+
+Desktop Inspect Element (DIE)
+
+## Long-Term Vision
+
+Create the "Chrome DevTools for Desktop Applications."
+
+Users can inspect any application running on their computer and see:
+
+* UI structure
+* Accessibility metadata
+* Semantic meaning
+* Available actions
+* Workflow relationships
+
+This becomes the primary data collection engine for the Semantic UI Operating Layer (SUOL).
+
+---
+
+# Problem
+
+Today AI agents interact with software through:
+
+* screenshots
+* OCR
+* mouse coordinates
+* fragile automation scripts
+
+This causes:
+
+* high latency
+* poor reliability
+* expensive inference loops
+* broken workflows when UI changes
+
+Desktop software already contains rich metadata through accessibility and automation APIs, but it is difficult to access, visualize, and standardize.
+
+---
+
+# Solution
+
+Build a desktop inspection tool that exposes the hidden structure of applications.
+
+The tool functions similarly to browser DevTools.
+
+Users can inspect any UI element on screen and see:
+
+* element type
+* hierarchy
+* available actions
+* semantic intent
+* automation path
+
+---
+
+# Product Goals
+
+## Immediate Goal
+
+Become the best desktop UI inspection tool for developers building:
+
+* AI agents
+* automation tools
+* accessibility software
+* testing frameworks
+
+## Long-Term Goal
+
+Become the largest semantic UI database in the world.
+
+---
+
+# MVP
+
+## User Flow
+
+### Step 1
+
+User installs Desktop Inspect Element.
+
+### Step 2
+
+User presses:
+
+Ctrl + Alt + I
+
+### Step 3
+
+Crosshair inspection mode activates.
+
+### Step 4
+
+User hovers over:
+
+* Outlook
+* Slack
+* Chrome
+* Excel
+* Notion
+
+### Step 5
+
+Inspector panel displays:
+
+Application Name
+
+Element Type
+
+Accessibility Metadata
+
+Hierarchy
+
+Possible Actions
+
+Predicted Intent
+
+---
+
+# Example
+
+User hovers over Outlook Send button.
+
+Inspector shows:
+
+Application:
+Outlook
+
+Element:
+Button
+
+Label:
+Send
+
+Actions:
+Click
+Focus
+
+Intent:
+send_email
+
+Confidence:
+97%
+
+---
+
+# Core Features
+
+## Feature 1
+
+Element Inspection
+
+Retrieve:
+
+* Control Type
+* Name
+* Automation ID
+* Bounding Rectangle
+* Parent Elements
+* Child Elements
+
+---
+
+## Feature 2
+
+UI Tree Explorer
+
+Visual tree:
+
+Outlook
+
+├─ Compose Window
+
+│ ├─ Recipient Field
+
+│ ├─ Subject Field
+
+│ └─ Send Button
+
+Users can navigate entire application structures.
+
+---
+
+## Feature 3
+
+Semantic Layer
+
+Convert raw UI elements into intentions.
+
+Example:
+
+Compose
+
+New Message
+
+Draft Email
+
+↓
+
+compose_email
+
+---
+
+## Feature 4
+
+Action Discovery
+
+Show available actions.
+
+Example:
+
+Send Button
+
+Actions:
+
+* click
+* focus
+
+Search Input
+
+Actions:
+
+* focus
+* type
+
+---
+
+## Feature 5
+
+Workflow Suggestions
+
+Detect workflow relationships.
+
+Example:
+
+compose_email
+
+↓
+
+recipient_field
+
+↓
+
+subject_field
+
+↓
+
+send_email
+
+---
+
+# Technical Architecture
+
+## Layer 1
+
+Desktop Extraction Engine
+
+Purpose:
+
+Convert applications into structured UI elements.
+
+Sources:
+
+Windows UI Automation (UIA)
+
+Accessibility APIs
+
+Browser Accessibility Trees
+
+DOM Trees
+
+---
+
+## Layer 2
+
+UI Graph Builder
+
+Convert extracted UI into graph format.
+
+Example:
+
+Window
+
+↓
+
+Form
+
+↓
+
+Button
+
+↓
+
+Action
+
+Storage:
+
+Graph structure
+
+Nodes
+
+Relationships
+
+---
+
+## Layer 3
+
+Semantic Mapper
+
+Convert:
+
+Button
+
+Text
+
+Hierarchy
+
+Context
+
+into
+
+Intent
+
+Example:
+
+Button: Compose
+
+Intent: compose_email
+
+---
+
+## Layer 4
+
+Action Engine
+
+Determine:
+
+click
+
+focus
+
+drag
+
+type
+
+select
+
+without requiring screenshots.
+
+---
+
+## Layer 5
+
+Overlay UI
+
+Desktop overlay.
+
+Highlights elements under cursor.
+
+Displays metadata panel.
+
+---
+
+# Technology Stack
+
+## Desktop Application
+
+Primary:
+
+Rust
+
+Alternative MVP:
+
+Python
+
+Recommended UI:
+
+Tauri
+
+Reason:
+
+* lightweight
+* native performance
+* cross-platform future
+
+---
+
+## Windows Integration
+
+UI Automation API
+
+Win32 API
+
+uiautomation library
+
+pywinauto for MVP
+
+---
+
+## Browser Integration
+
+Playwright
+
+Chrome DevTools Protocol
+
+Accessibility Tree APIs
+
+---
+
+## Graph Layer
+
+NetworkX (MVP)
+
+Rust petgraph (Production)
+
+---
+
+## Semantic Layer
+
+Initial:
+
+GPT-based classification
+
+Later:
+
+Custom semantic intent model
+
+---
+
+## Storage
+
+SQLite
+
+Later:
+
+PostgreSQL
+
+Qdrant
+
+---
+
+# Data Collection Strategy
+
+Do NOT collect screenshots first.
+
+Collect:
+
+Application
+
+Element
+
+Role
+
+Label
+
+Action
+
+Result
+
+Example:
+
+App: Outlook
+
+Element: Send
+
+Role: Button
+
+Intent: send_email
+
+Action: click
+
+Success: true
+
+---
+
+# Community Flywheel
+
+Release core inspector as open source.
+
+Benefits:
+
+Developers gain inspection tooling.
+
+Project gains:
+
+* semantic mappings
+* workflow knowledge
+* UI structures
+
+---
+
+# Semantic Registry
+
+Create shared registry.
+
+Example:
+
+compose_email
+
+Maps to:
+
+Compose
+
+New Message
+
+Draft Email
+
+Create Email
+
+Across thousands of applications.
+
+---
+
+# SUOL Integration
+
+Desktop Inspect Element becomes the front-end for SUOL.
+
+Flow:
+
+Applications
+
+↓
+
+Desktop Inspect Element
+
+↓
+
+UI Graph
+
+↓
+
+Semantic Registry
+
+↓
+
+SUOL
+
+↓
+
+AI Agents
+
+---
+
+# SUOL Phase 1
+
+Use Desktop Inspect Element as:
+
+Data Collection Layer
+
+Semantic Labeling Layer
+
+UI Discovery Layer
+
+---
+
+# SUOL Phase 2
+
+Build Universal Semantic UI Schema.
+
+Example:
+
+Button
+
+Label
+
+Context
+
+Intent
+
+Actions
+
+State
+
+---
+
+# SUOL Phase 3
+
+Train Intent Model
+
+Input:
+
+UI Element
+
+Output:
+
+Semantic Intent
+
+Example:
+
+Compose
+
+↓
+
+compose_email
+
+---
+
+# SUOL Phase 4
+
+Interface Embedding Model
+
+Goal:
+
+Understand interfaces similarly to how LLMs understand text.
+
+Examples:
+
+Outlook Compose
+
+Gmail Compose
+
+Yahoo Compose
+
+↓
+
+Same semantic representation
+
+---
+
+# Success Metrics
+
+MVP
+
+1,000 users
+
+100,000 UI elements collected
+
+10,000 semantic mappings
+
+---
+
+Phase 2
+
+10,000 users
+
+10 million UI elements
+
+1 million semantic mappings
+
+---
+
+Long-Term
+
+Become the universal semantic layer used by AI agents to understand software.
+
+Equivalent to:
+
+HTML for websites
+
+but for desktop interfaces.
